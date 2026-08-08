@@ -41,65 +41,6 @@ app.get("/api/projects", async (req: Request, res: Response) => {
   }
 });
 
-/*   */
-
-app.post("/api/projects", async (req: Request, res: Response) => {
-  const { title, desc, img, tags, code, live } = req.body;
-
-  if (!title) {
-    return res.status(400).json({ error: "Title is required." });
-  }
-
-  try {
-    const { data, error } = await supabase
-      .from("portfolio-projects")
-      .insert([
-        {
-          title,
-          desc,
-          img,
-          tags: tags || [],
-          code,
-          live,
-        },
-      ])
-      .select();
-
-    if (error) {
-      return res.status(400).json({ error: error.message });
-    }
-
-    return res
-      .status(201)
-      .json({ message: "Project successfully created!", project: data[0] });
-  } catch (err) {
-    return res
-      .status(500)
-      .json({ error: "Server error occurred while saving the project." });
-  }
-});
-
-app.delete("/api/projects/:id", async (req: Request, res: Response) => {
-  const { id } = req.params;
-
-  try {
-    const { error } = await supabase
-      .from("portfolio-projects")
-      .delete()
-      .eq("id", id);
-
-    if (error) {
-      return res.status(400).json({ error: error.message });
-    }
-
-    return res.status(200).json({ message: "Project successfully deleted." });
-  } catch (err) {
-    return res
-      .status(500)
-      .json({ error: "Server error occurred while deleting the project." });
-  }
-});
-
 // start the server
 app.listen(PORT, () => {
   console.log(`The server is running at http://localhost:${PORT}`);
