@@ -15,4 +15,4 @@ npm install
 npm run dev
 
 ## API
-GET /api/projects – [Beschreibung anpassen]
+GET /api/projects
